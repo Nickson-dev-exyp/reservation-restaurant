@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JavaScript Teacher</title>
+    <link rel="stylesheet" href="/teacher/javascript-teacher.css">
+    <script src="/teacher/javascript-teacher.js" defer></script>
+</head>
+<body>
+    <main class="teacher">
+        <aside class="course-sidebar">
+            <p class="course-label">JAVASCRIPT COURSE</p>
+            <h1>My lessons</h1>
+
+            <nav class="lesson-list" aria-label="Lessons">
+                <button class="lesson-button active" type="button" data-lesson="variables">
+                    <span>01</span>
+                    <strong>Variables</strong>
+                </button>
+                <button class="lesson-button" type="button" data-lesson="types">
+                    <span>02</span>
+                    <strong>Data types</strong>
+                </button>
+                <button class="lesson-button" type="button" data-lesson="conditions">
+                    <span>03</span>
+                    <strong>Conditions</strong>
+                </button>
+                <button class="lesson-button" type="button" data-lesson="loops">
+                    <span>04</span>
+                    <strong>Loops</strong>
+                </button>
+            </nav>
+
+            <div class="progress-card">
+                <span>Course progress</span>
+                <strong id="progress-label">25%</strong>
+                <div class="progress-track" aria-hidden="true">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+        </aside>
+
+        <section class="lesson">
+            <header class="lesson-header">
+                <div>
+                    <p class="lesson-number" id="lesson-number">LESSON 01</p>
+                    <h2 id="lesson-title">Variables</h2>
+                </div>
+                <span class="status" id="lesson-status">Not started</span>
+            </header>
+
+            <article class="explanation">
+                <p class="eyebrow">TEACHER'S EXPLANATION</p>
+                <p id="lesson-explanation">
+                    Variables store information for later use. Use <code>const</code> when
+                    the value should not be reassigned, and <code>let</code> when it may change.
+                </p>
+                <div class="lesson-example">
+                    <p>EXAMPLE — STUDY THIS, THEN WRITE YOUR OWN CODE</p>
+                    <pre id="lesson-example"></pre>
+                </div>
+            </article>
+
+            <section class="work-area" aria-label="Interactive JavaScript lesson">
+                <div class="code-panel">
+                    <div class="panel-heading">
+                        <span>script.js</span>
+                        <button id="reset-button" type="button">Reset</button>
+                    </div>
+                    <textarea id="code-editor" spellcheck="false" aria-label="JavaScript code"></textarea>
+                </div>
+
+                <div class="output-panel">
+                    <div class="panel-heading">
+                        <span>Console</span>
+                        <span class="live-dot">LIVE</span>
+                    </div>
+                    <pre id="console-output" aria-live="polite"></pre>
+                    <button class="run-button" id="run-button" type="button">
+                        Run code <span aria-hidden="true">▶</span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="exercise-progress" aria-label="Three exercises">
+                <p class="eyebrow">MY 3 EXERCISES</p>
+                <div class="exercise-buttons">
+                    <button class="exercise-button active" type="button" data-test="0">
+                        <strong>Exercise 1</strong>
+                        <span>Current</span>
+                    </button>
+                    <button class="exercise-button" type="button" data-test="1" disabled>
+                        <strong>Exercise 2</strong>
+                        <span>Locked</span>
+                    </button>
+                    <button class="exercise-button" type="button" data-test="2" disabled>
+                        <strong>Exercise 3</strong>
+                        <span>Locked</span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="challenge">
+                <div>
+                    <p class="eyebrow" id="challenge-label">YOUR TEST 1 OF 3</p>
+                    <h3 id="challenge-title">Create a student card</h3>
+                    <p id="challenge-text">
+                        Store your name and age in variables, then print both values.
+                    </p>
+                </div>
+                <button id="next-button" type="button">Review example</button>
+            </section>
+
+            <section class="learning-note" aria-label="Personal learning note">
+                <div class="note-heading">
+                    <div>
+                        <p class="eyebrow">MY LEARNING NOTE</p>
+                        <h3>What did I learn in this section?</h3>
+                    </div>
+                    <button id="save-note-button" type="button">Save note</button>
+                </div>
+                <textarea
+                    id="learning-note"
+                    placeholder="Example: Today I learned that const keeps a value unchanged, while let lets me change a value."
+                    aria-label="Learning note"
+                ></textarea>
+                <p id="note-status" class="note-status" aria-live="polite"></p>
+                <div id="saved-note-card" class="saved-note-card" hidden>
+                    <p class="saved-note-label">Saved note</p>
+                    <p id="saved-note-text"></p>
+                    <div class="note-rating" aria-label="How well do you understand this note?">
+                        <button id="understand-button" type="button" data-rating="understood">I understand this</button>
+                        <button id="review-button" type="button" data-rating="review">I need to review</button>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </main>
+</body>
+</html>

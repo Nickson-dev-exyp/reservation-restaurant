@@ -1,0 +1,556 @@
+:root {
+    --ink: #20231f;
+    --muted: #71766d;
+    --paper: #f3f1e8;
+    --panel: #fffdf7;
+    --line: #dedfd5;
+    --green: #315848;
+    --green-soft: #dfe9df;
+    --gold: #c48a45;
+    --code: #1d2521;
+    --success: #dceadb;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+button,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+code {
+    border-radius: 4px;
+    padding: 2px 5px;
+    color: var(--green);
+    background: var(--green-soft);
+}
+
+.teacher {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+.course-sidebar {
+    display: flex;
+    flex-direction: column;
+    padding: 42px 28px 28px;
+    border-right: 1px solid var(--line);
+    background: #ecebe2;
+}
+
+.course-label,
+.eyebrow,
+.lesson-number {
+    margin: 0 0 8px;
+    color: var(--gold);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+}
+
+.course-sidebar h1 {
+    margin: 0 0 28px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2rem;
+}
+
+.lesson-list {
+    display: grid;
+    gap: 8px;
+}
+
+.lesson-button {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    align-items: center;
+    width: 100%;
+    min-height: 54px;
+    padding: 8px 12px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: var(--muted);
+    background: transparent;
+    text-align: left;
+}
+
+.lesson-button span {
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+.lesson-button strong {
+    font-size: 0.92rem;
+}
+
+.lesson-button.active {
+    border-color: #d4d8cc;
+    color: var(--ink);
+    background: var(--panel);
+    box-shadow: 0 8px 24px rgba(48, 55, 45, 0.07);
+}
+
+.progress-card {
+    margin-top: auto;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.progress-card span {
+    color: var(--muted);
+    font-size: 0.78rem;
+}
+
+.progress-card strong {
+    float: right;
+    color: var(--green);
+}
+
+.progress-track {
+    height: 7px;
+    margin-top: 14px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #d9dbd1;
+}
+
+.progress-fill {
+    width: 25%;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--green);
+    transition: width 250ms ease;
+}
+
+.lesson {
+    width: min(1000px, calc(100% - 80px));
+    margin: 0 auto;
+    padding: 42px 0;
+}
+
+.lesson-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 28px;
+}
+
+.lesson-header h2 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.2rem, 5vw, 4.2rem);
+}
+
+.status {
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+    background: var(--panel);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.status.completed {
+    border-color: #c9d7c8;
+    color: var(--green);
+    background: var(--success);
+}
+
+.explanation {
+    max-width: 760px;
+    margin-bottom: 24px;
+}
+
+.explanation p:last-child {
+    margin: 0;
+    color: #555b52;
+    font-size: 1.08rem;
+    line-height: 1.75;
+}
+
+.lesson-example {
+    margin-top: 14px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #f7f6ef;
+}
+
+.lesson-example p {
+    margin: 0;
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--line);
+    color: var(--gold);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+#lesson-example {
+    min-height: 74px;
+    margin: 0;
+    overflow: auto;
+    padding: 14px;
+    color: #30362f;
+    font-family: Consolas, "Courier New", monospace;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.work-area {
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr;
+    min-height: 360px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--panel);
+    box-shadow: 0 18px 45px rgba(50, 55, 43, 0.08);
+}
+
+.code-panel,
+.output-panel {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+}
+
+.code-panel {
+    border-right: 1px solid var(--line);
+}
+
+.panel-heading {
+    display: flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    background: #f7f6ef;
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+.panel-heading button {
+    border: 0;
+    color: var(--green);
+    background: transparent;
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+#code-editor {
+    width: 100%;
+    min-height: 312px;
+    flex: 1;
+    resize: none;
+    border: 0;
+    outline: 0;
+    padding: 22px;
+    color: #dfe9df;
+    background: var(--code);
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.92rem;
+    line-height: 1.7;
+}
+
+.live-dot {
+    color: var(--green);
+    font-size: 0.64rem;
+}
+
+#console-output {
+    min-height: 264px;
+    margin: 0;
+    flex: 1;
+    overflow: auto;
+    padding: 20px;
+    color: #30362f;
+    background: #fff;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.88rem;
+    line-height: 1.7;
+}
+
+.run-button {
+    min-height: 48px;
+    margin: 12px;
+    border: 0;
+    border-radius: 7px;
+    color: #fff;
+    background: var(--green);
+    font-weight: 800;
+}
+
+.run-button span {
+    margin-left: 8px;
+}
+
+.challenge {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 20px;
+    padding: 20px 22px;
+    border: 1px solid #dacfbf;
+    border-radius: 10px;
+    background: #f8f1e5;
+}
+
+.challenge h3 {
+    margin: 0 0 5px;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.challenge p:last-child {
+    margin: 0;
+    color: var(--muted);
+}
+
+.challenge button {
+    min-width: 150px;
+    min-height: 44px;
+    border: 0;
+    border-radius: 7px;
+    color: #fff;
+    background: var(--gold);
+    font-weight: 800;
+}
+
+.exercise-progress {
+    margin-top: 20px;
+}
+
+.exercise-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.exercise-button {
+    min-height: 68px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    color: var(--muted);
+    background: var(--panel);
+    text-align: left;
+}
+
+.exercise-button strong,
+.exercise-button span {
+    display: block;
+    padding: 4px 12px;
+}
+
+.exercise-button strong {
+    color: var(--ink);
+}
+
+.exercise-button span {
+    font-size: 0.75rem;
+}
+
+.exercise-button.active {
+    border: 2px solid var(--gold);
+    background: #f8f1e5;
+}
+
+.exercise-button.passed {
+    border-color: #a9c5a9;
+    color: var(--green);
+    background: var(--success);
+}
+
+.exercise-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.58;
+}
+
+.learning-note {
+    margin-top: 20px;
+    padding: 20px 22px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--panel);
+}
+
+.note-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 14px;
+}
+
+.note-heading h3 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.note-heading button {
+    min-width: 110px;
+    min-height: 40px;
+    border: 0;
+    border-radius: 7px;
+    color: #fff;
+    background: var(--green);
+    font-weight: 800;
+}
+
+#learning-note {
+    width: 100%;
+    min-height: 110px;
+    resize: vertical;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    outline: 0;
+    padding: 14px;
+    color: var(--ink);
+    background: #fff;
+    font-family: inherit;
+    line-height: 1.6;
+}
+
+#learning-note:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px var(--green-soft);
+}
+
+.note-status {
+    min-height: 18px;
+    margin: 8px 0 0;
+    color: var(--green);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.saved-note-card {
+    margin-top: 12px;
+    padding: 14px;
+    border: 2px solid #dacb70;
+    border-radius: 8px;
+    background: #fff8d8;
+}
+
+.saved-note-card.understood {
+    border-color: #a9c5a9;
+    background: var(--success);
+}
+
+.saved-note-label {
+    margin: 0 0 6px;
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+#saved-note-text {
+    margin: 0 0 12px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.note-rating {
+    display: flex;
+    gap: 8px;
+}
+
+.note-rating button {
+    min-height: 36px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: #fff;
+    font-weight: 800;
+}
+
+@media (max-width: 860px) {
+    .teacher {
+        grid-template-columns: 1fr;
+    }
+
+    .course-sidebar {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .lesson-list {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .lesson-button {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    .progress-card {
+        display: none;
+    }
+
+    .lesson {
+        width: min(100% - 32px, 1000px);
+        padding: 28px 0;
+    }
+}
+
+@media (max-width: 680px) {
+    .lesson-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .exercise-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .work-area {
+        grid-template-columns: 1fr;
+    }
+
+    .code-panel {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+    }
+
+    #console-output {
+        min-height: 150px;
+    }
+
+    .challenge {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .challenge button {
+        width: 100%;
+    }
+
+    .note-heading {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .note-heading button {
+        width: 100%;
+    }
+}
