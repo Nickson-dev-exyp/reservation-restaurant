@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f4ed">
+    <meta name="description" content="Book a restaurant table or order food as a guest, with an optional account.">
+    <title>Maison Lune | Réservations du restaurant</title>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css?v=16">
+    <script src="/app.js?v=16" defer></script>
+</head>
+<body>
+    <main>
+        <section class="app-screen" id="app-screen" hidden>
+            <header class="topbar">
+                <a class="brand brand-dark" href="/" aria-label="Maison Lune home">
+                    <span class="brand-mark" aria-hidden="true">M</span>
+                    <span>Restaurant</span>
+                </a>
+                <div class="topbar-actions">
+                    <label class="restaurant-control">
+                        <span class="visually-hidden" data-i18n="restaurant">Restaurant</span>
+                        <select id="restaurant-select" aria-label="Restaurant">
+                            <option value="maison-lune">Maison Lune</option>
+                        </select>
+                    </label>
+                    <label class="language-control">
+                        <span class="visually-hidden">Language</span>
+                        <select class="language-select" aria-label="Language">
+                            <option value="en">English</option>
+                            <option value="fr" selected>Français</option>
+                        </select>
+                    </label>
+                    <span class="connection-status" id="connection-status">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        Checking connection
+                    </span>
+                    <span class="guest-greeting" id="guest-greeting"></span>
+                    <button class="button button-quiet" id="account-button" type="button" aria-controls="login-screen" aria-expanded="false">Account (optional)</button>
+                    <button class="button button-quiet" id="logout-button" type="button" hidden>Sign out</button>
+                </div>
+            </header>
+
+            <section class="optional-account-panel" id="login-screen" aria-labelledby="login-title" hidden>
+                <div class="optional-account-heading">
+                    <div>
+                        <p class="eyebrow">OPTIONAL CUSTOMER ACCOUNT</p>
+                        <h2 id="login-title">Welcome back</h2>
+                        <p class="panel-intro" id="account-intro">Sign in to manage your requests, or book as a guest.</p>
+                    </div>
+                    <button class="button button-quiet" id="continue-as-guest" type="button">Continue as a guest</button>
+                </div>
+
+                <form id="login-form" class="form-stack optional-account-form">
+                    <div class="field" id="account-name-field" hidden>
+                        <label for="account-name">Your name</label>
+                        <input
+                            id="account-name"
+                            name="name"
+                            type="text"
+                            autocomplete="name"
+                            maxlength="80"
+                        >
+                    </div>
+                    <div class="field">
+                        <label for="login-email">Email address</label>
+                        <input
+                            id="login-email"
+                            name="email"
+                            type="email"
+                            autocomplete="username"
+                            placeholder="you@example.com"
+                            maxlength="254"
+                            required
+                        >
+                    </div>
+                    <div class="field">
+                        <label for="login-password">Password</label>
+                        <div class="password-input">
+                            <input
+                                id="login-password"
+                                name="password"
+                                type="password"
+                                autocomplete="current-password"
+                                placeholder="Your private password"
+                                required
+                            >
+                            <button
+                                class="text-button"
+                                id="toggle-password"
+                                type="button"
+                                aria-controls="login-password"
+                                aria-pressed="false"
+                            >Show</button>
+                        </div>
+                    </div>
+                    <button class="button button-dark" id="login-submit" type="submit">
+                        Sign in <span aria-hidden="true">→</span>
+                    </button>
+                    <p class="form-message" id="login-message" aria-live="polite"></p>
+                </form>
+
+                <div class="optional-account-actions">
+                    <button class="account-link" id="account-mode-toggle" type="button">Create an account</button>
+                    <p class="private-note">
+                        <span class="lock-icon" aria-hidden="true">●</span>
+                        <span>An account is optional. Guest requests can be found later using their reference and contact details.</span>
+                    </p>
+                </div>
+            </section>
+
+            <div class="page-content">
+                <section class="welcome-banner" aria-labelledby="welcome-title">
+                    <div class="welcome-copy">
+                        <p class="eyebrow">YOUR TABLE IS WAITING</p>
+                        <h1 id="welcome-title">An evening worth<br>looking forward to.</h1>
+                        <p>Book a table, order a meal, or make an evening a celebration in our private VIP room.</p>
+                        <a class="button button-light" href="#booking-form">Make a reservation <span aria-hidden="true">↓</span></a>
+                    </div>
+                    <img
+                        class="welcome-image"
+                        src="/assets/cocktails.jpg"
+                        alt="Colorful drinks prepared at a restaurant bar"
+                        loading="lazy"
+                        decoding="async"
+                    >
+                </section>
+
+                <section class="food-story" aria-labelledby="food-story-title">
+                    <div class="food-story-heading">
+                        <p class="eyebrow">A TASTE OF THE EVENING</p>
+                        <h2 id="food-story-title">Good food is better shared.</h2>
+                        <p>A few little glimpses of the kitchen and bar while you plan your visit.</p>
+                    </div>
+                    <div class="food-gallery">
+                        <article class="food-card">
+                            <img
+                                src="/assets/shared-wrap.jpg"
+                                alt="Grilled chicken wraps with fresh vegetables"
+                                loading="lazy"
+                                decoding="async"
+                            >
+                            <div class="food-card-copy">
+                                <span>FROM THE KITCHEN</span>
+                                <h3>A little something savory</h3>
+                            </div>
+                        </article>
+                        <article class="food-card">
+                            <img
+                                src="/assets/fresh-drinks.jpg"
+                                alt="Freshly blended drinks topped with fruit and mint"
+                                loading="lazy"
+                                decoding="async"
+                            >
+                            <div class="food-card-copy">
+                                <span>FROM THE BAR</span>
+                                <h3>Something bright to sip</h3>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <div class="content-heading">
+                    <div>
+                        <p class="eyebrow">PLAN YOUR VISIT</p>
+                        <h2>Book a table or order food</h2>
+                    </div>
+                    <p class="small-note">Choose your experience · menu prices shown</p>
+                </div>
+
+                <div class="booking-layout">
+                    <section class="card booking-card" aria-labelledby="booking-title">
+                        <h3 id="booking-title">Choose your experience</h3>
+                        <p class="card-intro" id="booking-intro">Book a place to enjoy dinner with us.</p>
+
+                        <form id="booking-form">
+                            <fieldset class="field-group">
+                                <legend>How would you like to eat?</legend>
+                                <div class="service-options">
+                                    <label class="service-option">
+                                        <input type="radio" name="service" value="dine-in" checked>
+                                        <span class="service-option-body">
+                                            <span class="space-icon" aria-hidden="true">◉</span>
+                                            <span class="space-option-title">Dine in</span>
+                                            <span class="space-option-help">Enjoy your meal at the restaurant</span>
+                                        </span>
+                                    </label>
+                                    <label class="service-option">
+                                        <input type="radio" name="service" value="food-order">
+                                        <span class="service-option-body">
+                                            <span class="space-icon" aria-hidden="true">↗</span>
+                                            <span class="space-option-title">Order food</span>
+                                            <span class="space-option-help">Choose pickup or delivery</span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </fieldset>
+
+                            <div id="dine-in-fields">
+                                <fieldset class="field-group">
+                                    <legend>Choose your space</legend>
+                                    <div class="space-options">
+                                        <label class="space-option">
+                                            <input type="radio" name="type" value="table" checked>
+                                            <span class="space-option-body">
+                                                <span class="space-icon" aria-hidden="true">◉</span>
+                                                <span class="space-option-title">Dining table</span>
+                                                <span class="space-option-help">A cosy table for 1–4 guests</span>
+                                            </span>
+                                        </label>
+                                        <label class="space-option">
+                                            <input type="radio" name="type" value="vip-room">
+                                            <span class="space-option-body">
+                                                <span class="space-icon" aria-hidden="true">✦</span>
+                                                <span class="space-option-title">Private VIP room</span>
+                                                <span class="space-option-help">A special space for 5–12 guests</span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </fieldset>
+                            </div>
+
+                            <div class="field-row">
+                                <div class="field">
+                                    <label for="guest-name">Your name</label>
+                                    <input id="guest-name" name="guestName" type="text" maxlength="80" autocomplete="name" required>
+                                </div>
+                                <div class="field">
+                                    <label for="guest-phone">Phone <span class="optional">(optional)</span></label>
+                                    <input id="guest-phone" name="phone" type="tel" maxlength="30" autocomplete="tel" placeholder="+242 06 000 0000">
+                                </div>
+                                <div class="field">
+                                    <label for="guest-email">Email <span class="optional">(optional)</span></label>
+                                    <input id="guest-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com">
+                                </div>
+                            </div>
+                            <p class="contact-hint" id="contact-hint">Add a phone number or email so the restaurant can contact you.</p>
+
+                            <div class="field-row field-row-three" id="date-time-row">
+                                <div class="field">
+                                    <label for="booking-date">Date</label>
+                                    <input id="booking-date" name="date" type="date" required>
+                                </div>
+                                <div class="field">
+                                    <label for="booking-time">Time</label>
+                                    <select id="booking-time" name="time" required>
+                                        <option value="17:00">5:00 PM</option>
+                                        <option value="17:30">5:30 PM</option>
+                                        <option value="18:00">6:00 PM</option>
+                                        <option value="18:30">6:30 PM</option>
+                                        <option value="19:00">7:00 PM</option>
+                                        <option value="19:30">7:30 PM</option>
+                                        <option value="20:00">8:00 PM</option>
+                                        <option value="20:30">8:30 PM</option>
+                                        <option value="21:00">9:00 PM</option>
+                                        <option value="21:30">9:30 PM</option>
+                                        <option value="22:00">10:00 PM</option>
+                                    </select>
+                                </div>
+                                <div class="field" id="guest-count-field">
+                                    <label for="guest-count">Guests</label>
+                                    <input id="guest-count" name="guests" type="number" min="1" max="4" value="2" required>
+                                </div>
+                            </div>
+
+                            <div class="field-row" id="fulfillment-options" hidden>
+                                <div class="field">
+                                    <label for="fulfillment">Pickup or delivery</label>
+                                    <select id="fulfillment" name="fulfillment">
+                                        <option value="pickup">I’ll pick it up</option>
+                                        <option value="delivery">Deliver it to me</option>
+                                    </select>
+                                </div>
+                                <div class="field" id="delivery-address-field" hidden>
+                                    <label for="delivery-address">Delivery address</label>
+                                    <input id="delivery-address" name="deliveryAddress" type="text" maxlength="300" autocomplete="street-address" placeholder="Street, area, and helpful directions">
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <label for="occasion">Occasion</label>
+                                <select id="occasion" name="occasion" required>
+                                    <option value="Other">Just because</option>
+                                    <option value="Birthday">Birthday</option>
+                                    <option value="Anniversary">Anniversary</option>
+                                    <option value="Business dinner">Business dinner</option>
+                                    <option value="Party">Party</option>
+                                </select>
+                            </div>
+
+                            <fieldset class="field-group menu-fieldset">
+                                <legend>Choose something delicious</legend>
+                                <p class="card-intro" id="menu-instructions">Food is optional for dine-in. Tick a dish and choose how many.</p>
+                                <div class="order-menu" id="menu-items">
+                                    <p class="empty-state">Loading menu…</p>
+                                </div>
+                                <div class="menu-total">
+                                    <span>Estimated food total <span class="optional">(no payment now)</span></span>
+                                    <strong id="menu-total">—</strong>
+                                </div>
+                            </fieldset>
+
+                            <fieldset class="field-group celebration-fieldset" id="celebration-fields" hidden>
+                                <legend>Make the birthday special</legend>
+                                <p class="card-intro">Tick anything you would like us to prepare. Add details in your message below.</p>
+                                <div class="celebration-options">
+                                    <label><input type="checkbox" name="celebrationRequests" value="Birthday cake"><span>Birthday cake</span></label>
+                                    <label><input type="checkbox" name="celebrationRequests" value="Play a chosen song"><span>Play a chosen song</span></label>
+                                    <label><input type="checkbox" name="celebrationRequests" value="Table decorations"><span>Table decorations</span></label>
+                                    <label><input type="checkbox" name="celebrationRequests" value="Flowers"><span>Flowers</span></label>
+                                </div>
+                            </fieldset>
+
+                            <div class="field">
+                                <label for="special-message">Message for the restaurant <span class="optional">(optional)</span></label>
+                                <textarea id="special-message" name="specialMessage" rows="3" maxlength="500" placeholder="For example: It’s a surprise birthday for Amara. Could you bring the cake after dinner and play her favourite song?"></textarea>
+                            </div>
+
+                            <p class="form-message" id="booking-message" aria-live="polite"></p>
+                            <button class="button button-dark button-full" id="booking-submit" type="submit">
+                                Request a table <span aria-hidden="true">→</span>
+                            </button>
+                            <p class="fine-print">The restaurant will confirm your request. No online payment is taken.</p>
+                        </form>
+                    </section>
+
+                    <aside class="side-column">
+                        <section class="card info-card">
+                            <p class="eyebrow">A NOTE FROM THE HOUSE</p>
+                            <h3>Room for the little moments.</h3>
+                            <p id="restaurant-seating">Tables seat up to four. Our private VIP room is made for groups of five to twelve.</p>
+                            <div class="hours-row"><span>Hours</span><strong id="restaurant-hours">5:00 PM – 10:00 PM</strong></div>
+                            <div class="hours-row"><span>Reservation slots</span><strong id="reservation-frequency">Every 30 minutes</strong></div>
+                        </section>
+                        <section class="card policy-card">
+                            <div class="policy-icon" aria-hidden="true">✦</div>
+                            <div>
+                                <h3>Celebrating something?</h3>
+                                <p>Choose Birthday to add a cake, music, flowers, or decorations to your request.</p>
+                            </div>
+                        </section>
+                    </aside>
+                </div>
+
+                <section class="reservations-section" aria-labelledby="reservations-title">
+                    <div class="content-heading">
+                        <div>
+                            <p class="eyebrow">YOUR PLANS</p>
+                            <h2 id="reservations-title">My requests</h2>
+                        </div>
+                        <button class="button button-quiet" id="refresh-reservations" type="button">Refresh requests</button>
+                    </div>
+                    <form id="lookup-form" class="request-lookup" hidden>
+                        <p>Find any request with its reference and the phone number or email used to book.</p>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="lookup-reference">Request reference</label>
+                                <input id="lookup-reference" name="reference" type="text" maxlength="20" placeholder="RSV-0123456789ABCDEF" required>
+                            </div>
+                            <div class="field">
+                                <label for="lookup-contact">Phone or email</label>
+                                <input id="lookup-contact" name="contact" type="text" maxlength="254" autocomplete="email" required>
+                            </div>
+                        </div>
+                        <button class="button button-dark" type="submit">Find request</button>
+                        <p class="form-message" id="lookup-message" aria-live="polite"></p>
+                    </form>
+                    <div id="lookup-result" class="reservation-list" aria-live="polite"></div>
+                    <div class="reservation-list" id="reservation-list" aria-live="polite">
+                        <p class="empty-state">Loading your requests…</p>
+                    </div>
+                </section>
+
+                <section class="admin-section" id="admin-section" hidden aria-labelledby="admin-title">
+                    <div class="content-heading">
+                        <div>
+                            <p class="eyebrow" data-i18n="staff">RESTAURANT STAFF</p>
+                            <h2 id="admin-title" data-i18n="adminTitle">Reservation management</h2>
+                        </div>
+                        <div class="admin-tools">
+                            <label for="admin-date" data-i18n="viewDate">View date</label>
+                            <input id="admin-date" type="date">
+                            <label for="admin-time" data-i18n="viewTime">View time</label>
+                            <select id="admin-time"></select>
+                            <button class="button button-quiet" id="refresh-admin" type="button" data-i18n="refresh">Refresh</button>
+                        </div>
+                    </div>
+                    <div class="availability-summary" id="availability-summary" aria-live="polite"></div>
+                    <form id="restaurant-settings-form" class="request-lookup" hidden>
+                        <h3 data-i18n="restaurantSettings">Restaurant settings</h3>
+                        <div class="field-row">
+                            <div class="field"><label for="setting-name" data-i18n="restaurantName">Restaurant name</label><input id="setting-name" name="name" maxlength="100" required></div>
+                            <div class="field"><label for="setting-currency" data-i18n="currency">Currency</label><input id="setting-currency" name="currency" maxlength="3" required></div>
+                            <div class="field"><label for="setting-open" data-i18n="openingTime">Opening time</label><input id="setting-open" name="openingTime" type="time" required></div>
+                            <div class="field"><label for="setting-close" data-i18n="closingTime">Closing time</label><input id="setting-close" name="closingTime" type="time" required></div>
+                            <div class="field"><label for="setting-interval" data-i18n="slotMinutes">Minutes between slots</label><input id="setting-interval" name="reservationIntervalMinutes" type="number" min="15" max="120" required></div>
+                            <div class="field"><label for="setting-tables" data-i18n="tableCount">Number of tables</label><input id="setting-tables" name="tableCount" type="number" min="1" required></div>
+                            <div class="field"><label for="setting-table-guests" data-i18n="tableCapacity">Guests per table</label><input id="setting-table-guests" name="tableMaxGuests" type="number" min="1" required></div>
+                            <div class="field"><label for="setting-vip-rooms" data-i18n="vipCount">Number of VIP rooms</label><input id="setting-vip-rooms" name="vipRoomCount" type="number" min="1" required></div>
+                            <div class="field"><label for="setting-vip-min" data-i18n="vipMinimum">Minimum VIP guests</label><input id="setting-vip-min" name="vipMinGuests" type="number" min="1" required></div>
+                            <div class="field"><label for="setting-vip-max" data-i18n="vipMaximum">Maximum VIP guests</label><input id="setting-vip-max" name="vipMaxGuests" type="number" min="1" required></div>
+                        </div>
+                        <button class="button button-dark" type="submit" data-i18n="saveSettings">Save restaurant settings</button>
+                        <p class="form-message" id="settings-message" aria-live="polite"></p>
+                    </form>
+                    <form id="create-restaurant-form" class="request-lookup" hidden>
+                        <h3 data-i18n="addRestaurant">Add another restaurant</h3>
+                        <div class="field-row">
+                            <div class="field"><label for="new-restaurant-name" data-i18n="restaurantName">Restaurant name</label><input id="new-restaurant-name" name="name" maxlength="100" required></div>
+                            <div class="field"><label for="new-restaurant-slug" data-i18n="restaurantSlug">URL name (lowercase, use hyphens)</label><input id="new-restaurant-slug" name="slug" pattern="[a-z0-9]+(-[a-z0-9]+)*" required></div>
+                            <div class="field"><label for="new-restaurant-currency" data-i18n="currency">Currency</label><input id="new-restaurant-currency" name="currency" value="XAF" maxlength="3" required></div>
+                            <div class="field"><label for="new-restaurant-email" data-i18n="restaurantEmail">Restaurant email (optional)</label><input id="new-restaurant-email" name="email" type="email" maxlength="254"></div>
+                        </div>
+                        <button class="button button-dark" type="submit" data-i18n="addRestaurant">Add restaurant</button>
+                        <p class="form-message" id="create-restaurant-message" aria-live="polite"></p>
+                    </form>
+                    <div class="reservation-list" id="admin-reservations" aria-live="polite">
+                        <p class="empty-state" data-i18n="loadingReservations">Loading reservations…</p>
+                    </div>
+                </section>
+            </div>
+            <footer class="site-footer">
+                <span>Maison Lune · Restaurant bookings</span>
+                <span>Reservations made simple · moments worth sharing</span>
+            </footer>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "restaurant-booking-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Restaurant reservations and food orders with Node.js, Express, and MongoDB",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "connect-mongo": "^6.0.0",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.7.6",
+    "express-session": "^1.19.0",
+    "helmet": "^9.0.0",
+    "mongodb": "^8.0.0"
+  }
+}
